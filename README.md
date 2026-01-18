@@ -31,7 +31,6 @@ The system consists of the following components:
 | **Database** | PostgreSQL | A reliable, *ACID compliant* open-source RDBMS. |
 
 ## 🚀 Installation & Testing Steps
-
 Here are the steps to run this system in a local environment (Localhost):
 ### 1. Prerequisites
 Ensure the following tools are installed:
@@ -41,10 +40,12 @@ Ensure the following tools are installed:
 
 ### 2. Setup Environment
 For security reasons, sensitive files are not uploaded to the repository. Create a `.env` file in the root folder with the following configuration:
+```bash
 POSTGRES_USER=admin
 POSTGRES_PASSWORD=admin
 POSTGRES_DB=auth_db
 JWT_SECRET_KEY=secret_key_for_task
+```
 
 ### 3. Running with Kubernetes
 Go to the project directory and run the command:
