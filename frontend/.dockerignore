@@ -1,0 +1,21 @@
+# --- Dependencies ---
+node_modules
+
+# --- Build Artifacts ---
+build
+dist
+
+# --- Logs & Test ---
+npm-debug.log
+yarn-error.log
+coverage
+__tests__
+
+# --- Environment ---
+.env*
+
+# --- Git ---
+.git
+.gitignore
+Dockerfile
+README.md

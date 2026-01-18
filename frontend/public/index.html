@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEIF Motosport</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 400px;
+            max-width: 90vw;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            padding: 5px;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-button:active {
+            transform: translateY(0);
+        }
+
+        .form-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .forgot-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .dashboard {
+            display: none;
+            text-align: center;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .welcome-message {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .status-indicator.show {
+            opacity: 1;
+        }
+
+        .status-indicator.success {
+            background: #28a745;
+        }
+
+        .status-indicator.error {
+            background: #dc3545;
+        }
+
+        .status-indicator.info {
+            background: #17a2b8;
+        }
+
+        .demo-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        .features-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .features-list h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features-list li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8d7da;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo"> FEIF Motosport</div>
+        <div class="subtitle">Code 12</div>
+        
+
+        <div id="authSection">
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('login')">Login</button>
+                <button class="nav-tab" onclick="switchTab('signup')">Sign Up</button>
+                <button class="nav-tab" onclick="switchTab('forgot')">Reset</button>
+            </div>
+
+            <div id="login" class="form-container active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email Address" required name="email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-input" placeholder="Password" required name="password">
+                    </div>
+                    <button type="submit" class="form-button">Sign In</button>
+                    <div class="error-message" id="loginError"></div>
+                    <a href="#" class="forgot-link" onclick="switchTab('forgot')">Forgot your password?</a>
+                </form>
+            </div>
+
+            <div id="signup" class="form-container">
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email Address" required name="email">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-input" placeholder="Password" required name="password">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="form-input" placeholder="Confirm Password" required name="confirmPassword">
+                    </div>
+                    <button type="submit" class="form-button">Create Account</button>
+                    <div class="error-message" id="signupError"></div>
+                </form>
+            </div>
+
+            <div id="forgot" class="form-container">
+                <form onsubmit="handleForgotPassword(event)">
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email Address" required name="email">
+                    </div>
+                    <button type="submit" class="form-button">Send Reset Link</button>
+                    <div class="error-message" id="forgotError"></div>
+                    <a href="#" class="forgot-link" onclick="switchTab('login')">Back to Login</a>
+                </form>
+            </div>
+        </div>
+
+        <div id="dashboard" class="dashboard">
+            <div class="welcome-message">Welcome to Dashboard! 🎉</div>
+            <div class="user-info">
+                <h3>User Profile</h3>
+                <p id="userEmail">user@example.com</p>
+                <p><small>Last login: <span id="loginTime"></span></small></p>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            
+            <div class="features-list">
+                <h4>🔧 Anggota Kelompok</h4>
+                <ul>
+                    <li>Erdi Jova Pradana (101032300027)</li>
+                    <li>Mohamad Faisal Bashir (101032300036)</li>
+                    <li>Muhammad Fauzi Hadiwijaya (101032300044)</li>
+                    <li>Muhammad Irhan Fadil Hapidi (101032300071)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusIndicator" class="status-indicator"></div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+
+        // Demo users for testing
+        const demoUsers = [
+            { email: 'GenkGonk@gmail.com', password: 'admin123' }
+        ];
+
+        function switchTab(tabName) {
+            // Clear error messages
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+
+            // Update tab buttons - remove active from all first
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Add active class to the clicked tab based on tabName
+            const tabs = document.querySelectorAll('.nav-tab');
+            let tabMap = {
+                'login': 0,
+                'signup': 1, 
+                'forgot': 2
+            };
+            
+            if (tabMap.hasOwnProperty(tabName)) {
+                tabs[tabMap[tabName]].classList.add('active');
+            }
+
+            // Hide all form containers
+            document.querySelectorAll('.form-container').forEach(container => {
+                container.classList.remove('active');
+            });
+
+            // Show the selected container
+            const targetContainer = document.getElementById(tabName);
+            if (targetContainer) {
+                targetContainer.classList.add('active');
+            }
+        }
+
+        function showStatus(message, type = 'info') {
+            const indicator = document.getElementById('statusIndicator');
+            indicator.textContent = message;
+            indicator.className = `status-indicator ${type} show`;
+            
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 3000);
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function setLoading(form, isLoading) {
+            const button = form.querySelector('.form-button');
+            if (isLoading) {
+                button.innerHTML = '<span class="spinner"></span>Processing...';
+                button.disabled = true;
+                form.classList.add('loading');
+            } else {
+                button.innerHTML = button.getAttribute('data-original-text') || 'Submit';
+                button.disabled = false;
+                form.classList.remove('loading');
+            }
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 6;
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const email = formData.get('email');
+            const password = formData.get('password');
+
+            // Clear previous errors
+            document.getElementById('loginError').style.display = 'none';
+
+            // Validation
+            if (!validateEmail(email)) {
+                showError('loginError', 'Please enter a valid email address');
+                return;
+            }
+
+            if (!password) {
+                showError('loginError', 'Password is required');
+                return;
+            }
+
+            // Set loading state
+            const button = form.querySelector('.form-button');
+            button.setAttribute('data-original-text', button.textContent);
+            setLoading(form, true);
+
+            try {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Check demo users
+                const user = demoUsers.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = {
+                        email: user.email,
+                        loginTime: new Date().toLocaleString()
+                    };
+                    
+                    showDashboard();
+                    showStatus('Successfully logged in!', 'success');
+                } else {
+                    showError('loginError', 'Invalid email or password. Try: GenkGonk@gmail.com / admin123');
+                }
+            } catch (error) {
+                showError('loginError', 'Login failed. Please try again.');
+                showStatus('Login failed', 'error');
+            } finally {
+                setLoading(form, false);
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+
+            // Clear previous errors
+            document.getElementById('signupError').style.display = 'none';
+
+            // Validation
+            if (!validateEmail(email)) {
+                showError('signupError', 'Please enter a valid email address');
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                showError('signupError', 'Password must be at least 6 characters long');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('signupError', 'Passwords do not match');
+                return;
+            }
+
+            // Set loading state
+            const button = form.querySelector('.form-button');
+            button.setAttribute('data-original-text', button.textContent);
+            setLoading(form, true);
+
+            try {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                // Check if user already exists
+                const existingUser = demoUsers.find(u => u.email === email);
+                if (existingUser) {
+                    showError('signupError', 'User with this email already exists');
+                } else {
+                    // Add new user to demo users
+                    demoUsers.push({ email, password });
+                    
+                    currentUser = {
+                        email: email,
+                        loginTime: new Date().toLocaleString()
+                    };
+                    
+                    showDashboard();
+                    showStatus('Account created successfully!', 'success');
+                }
+            } catch (error) {
+                showError('signupError', 'Registration failed. Please try again.');
+                showStatus('Registration failed', 'error');
+            } finally {
+                setLoading(form, false);
+            }
+        }
+
+        async function handleForgotPassword(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const email = formData.get('email');
+
+            // Clear previous errors
+            document.getElementById('forgotError').style.display = 'none';
+
+            // Validation
+            if (!validateEmail(email)) {
+                showError('forgotError', 'Please enter a valid email address');
+                return;
+            }
+
+            // Set loading state
+            const button = form.querySelector('.form-button');
+            button.setAttribute('data-original-text', button.textContent);
+            setLoading(form, true);
+
+            try {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Check if user exists
+                const user = demoUsers.find(u => u.email === email);
+                if (user) {
+                    showStatus('Password reset link sent to your email!', 'success');
+                    form.reset();
+                } else {
+                    showError('forgotError', 'No account found with this email address');
+                }
+            } catch (error) {
+                showError('forgotError', 'Failed to send reset link. Please try again.');
+                showStatus('Reset failed', 'error');
+            } finally {
+                setLoading(form, false);
+            }
+        }
+
+        function showDashboard() {
+            // Hide auth section
+            document.getElementById('authSection').style.display = 'none';
+            
+            // Show dashboard
+            document.getElementById('dashboard').classList.add('active');
+            
+            // Update user info
+            if (currentUser) {
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('loginTime').textContent = currentUser.loginTime;
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            
+            // Hide dashboard
+            document.getElementById('dashboard').classList.remove('active');
+            
+            // Show auth section
+            document.getElementById('authSection').style.display = 'block';
+            
+            // Reset to login tab
+            switchTab('login');
+            
+            // Clear all forms
+            document.querySelectorAll('form').forEach(form => form.reset());
+            
+            showStatus('Successfully logged out!', 'info');
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial button text for loading states
+            document.querySelectorAll('.form-button').forEach(button => {
+                button.setAttribute('data-original-text', button.textContent);
+            });
+
+            // Add demo credentials hint
+            const loginForm = document.querySelector('#login form');
+            const demoHint = document.createElement('div');
+            demoHint.style.cssText = 'font-size: 12px; color: #666; margin-top: 10px; padding: 8px; background: #f0f8ff; border-radius: 5px;';
+            demoHint.innerHTML = '<strong>GenkGonk@gmail.com / admin123';
+            loginForm.appendChild(demoHint);
+
+            console.log('Available demo accounts:', demoUsers.map(u => u.email));
+        });
+    </script>
+</body>
+</html>

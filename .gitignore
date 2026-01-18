@@ -1,0 +1,54 @@
+# --- OS & IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Secrets & Environment Variables
+.env
+.env.production
+.env.local
+! .env.example
+*.pem
+*.key
+k8s/secrets.yaml
+
+# --- Database ---
+*.sql
+*.sqlite
+!database/init-db.sql
+
+# --- Python (Backend) ---
+backend/__pycache__/
+backend/*.py[cod]
+backend/venv/
+backend/.venv/
+backend/env/
+backend/.pytest_cache/
+backend/coverage/
+
+# --- Node.js (Frontend) ---
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.eslintcache
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# --- Docker & Data Volumes ---
+docker-data/
+postgres-data/
+grafana-data/
+
+# --- Load Testing ---
+load-testing/reports/
+
+# --- Monitoring Data ---
+monitoring/prometheus/data/
+monitoring/grafana/data/

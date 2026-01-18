@@ -1,0 +1,19 @@
+# --- Virtual Environment ---
+venv
+.venv
+env
+
+# --- Bytecode ---
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+
+# --- Environment Secrets ---
+.env*
+
+# --- Git ---
+.git
+.gitignore
+Dockerfile
+README.md

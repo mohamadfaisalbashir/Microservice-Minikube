@@ -1,0 +1,14 @@
+FROM postgres:14-alpine
+
+ENV POSTGRES_DB=auth_db
+ENV POSTGRES_USER=admin
+
+COPY init-db.sql /docker-entrypoint-initdb.d/
+
+RUN mkdir -p /var/lib/postgresql/data
+
+RUN chown -R postgres:postgres /var/lib/postgresql/data
+
+EXPOSE 5432
+
+CMD ["postgres"]
